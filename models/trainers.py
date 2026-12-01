@@ -178,9 +178,45 @@ CIFAR_MEAN = np.array([0.4914, 0.4822, 0.4465], dtype=np.float32)
 CIFAR_STD = np.array([0.2470, 0.2435, 0.2616], dtype=np.float32)
 
 
+class ImageSet:
+    """Map-style dataset for uint8 (N, H, W, 3) images.
+
+    Defined at module level (not inside train_image) so DataLoader workers can
+    pickle it: macOS starts workers with 'spawn', which pickles the dataset.
+    ``aug`` is applied on the fly (online augmentation) when given.
+    """
+
+    def __init__(self, X, y, aug=None):
+        self.X, self.y, self.aug = X, np.asarray(y), aug
+
+    def __len__(self):
+        return len(self.y)
+
+    def __getitem__(self, i):
+        import torch
+        x = self.X[i]
+        if self.aug is not None:
+            x = self.aug(x)
+        x = (x.astype(np.float32) / 255.0 - CIFAR_MEAN) / CIFAR_STD
+        return torch.from_numpy(x.transpose(2, 0, 1).copy()), int(self.y[i])
+
+
+def seed_image_worker(worker_id):
+    """Give every DataLoader worker its own reproducible augmentation stream.
+
+    torch derives ``info.seed`` from the loader's seeded generator, so it is
+    different per worker and per epoch, and identical across reruns.
+    """
+    import torch
+    info = torch.utils.data.get_worker_info()
+    aug = getattr(info.dataset, "aug", None)
+    if aug is not None:
+        aug.rng = np.random.default_rng(info.seed % (2**32))
+
+
 def train_image(ds, spec, cfg: TrainConfig, seed: int):
     import torch
-    from torch.utils.data import DataLoader, Dataset
+    from torch.utils.data import DataLoader
     from .networks import build_image_model
 
     set_seed(seed)
@@ -189,27 +225,14 @@ def train_image(ds, spec, cfg: TrainConfig, seed: int):
     online = aug.spec.mode == "online" and not aug.is_empty
     device = pick_device(cfg.device)
 
-    class ImgSet(Dataset):
-        def __init__(self, X, y, train):
-            self.X, self.y, self.train = X, np.asarray(y), train
-
-        def __len__(self):
-            return len(self.y)
-
-        def __getitem__(self, i):
-            x = self.X[i]
-            if self.train and online:
-                x = aug(x)
-            x = (x.astype(np.float32) / 255.0 - CIFAR_MEAN) / CIFAR_STD
-            return torch.from_numpy(x.transpose(2, 0, 1).copy()), int(self.y[i])
-
-    def worker_init(wid):  # different, reproducible augmentation stream per worker
-        aug.rng = np.random.default_rng(seed * 1000 + wid + int(torch.initial_seed() % 997))
-
-    train_loader = DataLoader(ImgSet(X_tr, y_tr, True), batch_size=cfg.batch_size, shuffle=True,
-                              num_workers=cfg.num_workers, worker_init_fn=worker_init,
-                              generator=torch.Generator().manual_seed(seed), drop_last=False)
-    eval_loaders = {s: DataLoader(ImgSet(X, y, False), batch_size=512, num_workers=cfg.num_workers)
+    workers = cfg.num_workers
+    train_loader = DataLoader(
+        ImageSet(X_tr, y_tr, aug if online else None), batch_size=cfg.batch_size, shuffle=True,
+        num_workers=workers, worker_init_fn=seed_image_worker if workers else None,
+        persistent_workers=workers > 0, generator=torch.Generator().manual_seed(seed))
+    # Evaluation only normalises, so the main process is fast enough (and avoids
+    # starting new worker processes at every evaluation).
+    eval_loaders = {s: DataLoader(ImageSet(X, y), batch_size=512, num_workers=0)
                     for s, X, y in [("val", ds.X_val, ds.y_val), ("test", ds.X_test, ds.y_test)]}
     y_eval = {"val": ds.y_val, "test": ds.y_test}
 

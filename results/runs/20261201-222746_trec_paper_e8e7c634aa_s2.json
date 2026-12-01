@@ -1,0 +1,178 @@
+{
+  "run_id": "20261201-222746_trec_paper_e8e7c634aa_s2",
+  "timestamp": "2026-12-01 22:27:46",
+  "dataset": "trec",
+  "modality": "text",
+  "mode": "paper",
+  "spec_name": "paper_eda_trec",
+  "spec_hash": "e8e7c634aa",
+  "spec": {
+    "name": "paper_eda_trec",
+    "modality": "text",
+    "mode": "offline",
+    "n_aug_per_sample": 3,
+    "compose": "one_of",
+    "ops": [
+      {
+        "name": "synonym_replace",
+        "p": 1.0,
+        "params": {
+          "alpha": 0.1
+        }
+      },
+      {
+        "name": "random_insert",
+        "p": 1.0,
+        "params": {
+          "alpha": 0.1
+        }
+      },
+      {
+        "name": "random_swap",
+        "p": 1.0,
+        "params": {
+          "alpha": 0.1
+        }
+      },
+      {
+        "name": "random_delete",
+        "p": 1.0,
+        "params": {
+          "alpha": 0.1
+        }
+      }
+    ],
+    "source": "EDA ops as evaluated in Wang et al. 2025 (LMTransplant, arXiv:2508.14723): 10 examples per class, 3 augmented samples per example",
+    "notes": "LMTransplant does not report EDA's alpha; 0.1 is the EDA reference implementation's default. Original keeps the seed sentence plus 3 augmented ones."
+  },
+  "seed": 2,
+  "data_seed": 42,
+  "model": "modernbert",
+  "epochs": 8,
+  "train_config": {
+    "model": "modernbert",
+    "epochs": 8,
+    "batch_size": 8,
+    "lr": 4e-05,
+    "weight_decay": 0.01,
+    "device": "auto",
+    "eval_every": 1,
+    "max_len": 64,
+    "num_workers": 0,
+    "extra": {}
+  },
+  "load": {
+    "n_per_class": "10",
+    "seed": "42"
+  },
+  "classes": [
+    "ABBR",
+    "ENTY",
+    "DESC",
+    "HUM",
+    "LOC",
+    "NUM"
+  ],
+  "tag": "baselines",
+  "val_acc": 0.536205316223648,
+  "val_f1": 0.5057816275204737,
+  "val_loss": null,
+  "test_acc": 0.586,
+  "test_f1": 0.5739043129288532,
+  "best_epoch": 7,
+  "n_train_orig": 60,
+  "n_train_aug": 240,
+  "train_seconds": 59.38,
+  "val_per_class_acc": [
+    1.0,
+    0.38,
+    0.4421,
+    0.6612,
+    0.521,
+    0.676
+  ],
+  "val_confusion": [
+    [
+      17,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      31,
+      95,
+      44,
+      32,
+      17,
+      31
+    ],
+    [
+      72,
+      20,
+      103,
+      9,
+      6,
+      23
+    ],
+    [
+      2,
+      43,
+      11,
+      162,
+      10,
+      17
+    ],
+    [
+      6,
+      38,
+      11,
+      15,
+      87,
+      10
+    ],
+    [
+      5,
+      9,
+      28,
+      5,
+      11,
+      121
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.3721
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.5307
+    },
+    {
+      "epoch": 3,
+      "val_acc": 0.505
+    },
+    {
+      "epoch": 4,
+      "val_acc": 0.5179
+    },
+    {
+      "epoch": 5,
+      "val_acc": 0.5289
+    },
+    {
+      "epoch": 6,
+      "val_acc": 0.5335
+    },
+    {
+      "epoch": 7,
+      "val_acc": 0.5362
+    },
+    {
+      "epoch": 8,
+      "val_acc": 0.5362
+    }
+  ]
+}

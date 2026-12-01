@@ -1,0 +1,149 @@
+{
+  "run_id": "20261201-222225_trec_none_eb11c3aaeb_s0",
+  "timestamp": "2026-12-01 22:22:25",
+  "dataset": "trec",
+  "modality": "text",
+  "mode": "none",
+  "spec_name": "none",
+  "spec_hash": "eb11c3aaeb",
+  "spec": {
+    "name": "none",
+    "modality": "text",
+    "mode": "offline",
+    "n_aug_per_sample": 0,
+    "compose": "sequential",
+    "ops": [],
+    "source": null,
+    "notes": null
+  },
+  "seed": 0,
+  "data_seed": 42,
+  "model": "modernbert",
+  "epochs": 8,
+  "train_config": {
+    "model": "modernbert",
+    "epochs": 8,
+    "batch_size": 8,
+    "lr": 4e-05,
+    "weight_decay": 0.01,
+    "device": "auto",
+    "eval_every": 1,
+    "max_len": 64,
+    "num_workers": 0,
+    "extra": {}
+  },
+  "load": {
+    "n_per_class": "10",
+    "seed": "42"
+  },
+  "classes": [
+    "ABBR",
+    "ENTY",
+    "DESC",
+    "HUM",
+    "LOC",
+    "NUM"
+  ],
+  "tag": "baselines",
+  "val_acc": 0.613198900091659,
+  "val_f1": 0.5901628788257912,
+  "val_loss": null,
+  "test_acc": 0.748,
+  "test_f1": 0.714664357883922,
+  "best_epoch": 5,
+  "n_train_orig": 60,
+  "n_train_aug": 60,
+  "train_seconds": 58.92,
+  "val_per_class_acc": [
+    0.9412,
+    0.508,
+    0.5408,
+    0.6571,
+    0.6168,
+    0.7598
+  ],
+  "val_confusion": [
+    [
+      16,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      127,
+      34,
+      30,
+      12,
+      41
+    ],
+    [
+      27,
+      41,
+      126,
+      9,
+      9,
+      21
+    ],
+    [
+      4,
+      42,
+      10,
+      161,
+      12,
+      16
+    ],
+    [
+      2,
+      13,
+      12,
+      11,
+      103,
+      26
+    ],
+    [
+      2,
+      5,
+      12,
+      7,
+      17,
+      136
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.3327
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.5014
+    },
+    {
+      "epoch": 3,
+      "val_acc": 0.5683
+    },
+    {
+      "epoch": 4,
+      "val_acc": 0.5958
+    },
+    {
+      "epoch": 5,
+      "val_acc": 0.6132
+    },
+    {
+      "epoch": 6,
+      "val_acc": 0.6132
+    },
+    {
+      "epoch": 7,
+      "val_acc": 0.6132
+    },
+    {
+      "epoch": 8,
+      "val_acc": 0.6132
+    }
+  ]
+}

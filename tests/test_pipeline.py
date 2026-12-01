@@ -67,3 +67,17 @@ def test_spec_mode_accepts_a_dict(tmp_path):
     rec = run_experiment("SyntheticUCR", "spec", spec=spec, data=ds,
                          train_overrides=dict(epochs=1), results_dir=tmp_path)
     assert rec["spec_name"] == "llm_try" and rec["n_train_aug"] == 45
+
+
+def test_image_dataset_is_picklable_for_macos_workers():
+    """macOS DataLoader workers use 'spawn', which pickles the dataset."""
+    import pickle
+    from augment import Augmenter
+    from configs import PAPER
+    from models.trainers import ImageSet
+
+    X, y = _img(4)
+    ds = ImageSet(X, y, Augmenter(PAPER / "cifar10_trivialaugment.json", seed=0))
+    clone = pickle.loads(pickle.dumps(ds))
+    x, label = clone[0]
+    assert tuple(x.shape) == (3, 32, 32) and label == int(y[0])

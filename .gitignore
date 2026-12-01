@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.cache/
+data/UCRArchive_2018/
+*.zip
+.DS_Store

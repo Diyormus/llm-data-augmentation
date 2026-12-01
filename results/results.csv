@@ -36,3 +36,9 @@ run_id,timestamp,dataset,modality,mode,spec_name,spec_hash,seed,data_seed,model,
 20261201-222746_trec_paper_e8e7c634aa_s2,2026-12-01 22:27:46,trec,text,paper,paper_eda_trec,e8e7c634aa,2,42,modernbert,8,60,240,0.5362,0.5058,0.586,0.5739,7,59.38,baselines
 20261201-222846_trec_paper_e8e7c634aa_s3,2026-12-01 22:28:46,trec,text,paper,paper_eda_trec,e8e7c634aa,3,42,modernbert,8,60,240,0.5765,0.5557,0.684,0.6663,8,60.07,baselines
 20261201-222944_trec_paper_e8e7c634aa_s4,2026-12-01 22:29:44,trec,text,paper,paper_eda_trec,e8e7c634aa,4,42,modernbert,8,60,240,0.6178,0.5802,0.756,0.7143,8,58.53,baselines
+20261201-225407_cifar10_none_1619167e0c_s0,2026-12-01 22:54:07,cifar10,image,none,none,1619167e0c,0,42,wrn-16-4,100,1000,1000,0.4904,0.489,0.4827,0.4813,85,150.53,baselines
+20261201-225651_cifar10_none_1619167e0c_s1,2026-12-01 22:56:51,cifar10,image,none,none,1619167e0c,1,42,wrn-16-4,100,1000,1000,0.4651,0.4634,0.4608,0.4602,75,153.17,baselines
+20261201-225932_cifar10_none_1619167e0c_s2,2026-12-01 22:59:32,cifar10,image,none,none,1619167e0c,2,42,wrn-16-4,100,1000,1000,0.5049,0.5023,0.4955,0.4929,90,151.81,baselines
+20261201-230216_cifar10_paper_883a22780f_s0,2026-12-01 23:02:16,cifar10,image,paper,paper_trivialaugment_cifar10,883a22780f,0,42,wrn-16-4,100,1000,1000,0.613,0.6104,0.6064,0.6039,95,153.25,baselines
+20261201-230459_cifar10_paper_883a22780f_s1,2026-12-01 23:04:59,cifar10,image,paper,paper_trivialaugment_cifar10,883a22780f,1,42,wrn-16-4,100,1000,1000,0.6224,0.622,0.6167,0.6168,100,152.91,baselines
+20261201-230744_cifar10_paper_883a22780f_s2,2026-12-01 23:07:44,cifar10,image,paper,paper_trivialaugment_cifar10,883a22780f,2,42,wrn-16-4,100,1000,1000,0.6495,0.6485,0.6421,0.6408,95,154.72,baselines

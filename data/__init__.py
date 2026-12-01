@@ -9,12 +9,23 @@ Keyword arguments a loader does not take (e.g. ``ucr_root`` for TREC) are
 ignored, so one set of command-line options works for every dataset.
 """
 import inspect
+import os
 
-from .common import DatasetSplits, make_splits
-from .image import load_image
-from .text import load_text
-from .timeseries import SHORTLIST as UCR_SHORTLIST
-from .timeseries import load_timeseries
+# python.org Python on macOS ships without root certificates, so HTTPS dataset
+# downloads fail with CERTIFICATE_VERIFY_FAILED. Point Python at certifi's
+# bundle unless the user already configured one.
+try:
+    import certifi
+
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+except ImportError:
+    pass
+
+from .common import DatasetSplits, make_splits  # noqa: E402
+from .image import load_image  # noqa: E402
+from .text import load_text  # noqa: E402
+from .timeseries import SHORTLIST as UCR_SHORTLIST  # noqa: E402
+from .timeseries import load_timeseries  # noqa: E402
 
 TEXT = {"trec", "sst2"}
 IMAGE = {"cifar10"}
