@@ -1,0 +1,8 @@
+| dataset | mode | strategy | seeds | test acc (%) | val acc (%) | gain vs none (pts) |
+|---|---|---|---|---|---|---|
+| GunPointAgeSpan | none | none | 3 | 74.89 ± 2.01 | 83.95 ± 2.14 |  |
+| GunPointAgeSpan | paper | paper_windowwarp_ucr | 3 | 78.17 ± 1.45 | 85.19 ± 0.00 | +3.27 |
+| PowerCons | none | none | 3 | 85.55 ± 1.47 | 88.89 ± 0.00 |  |
+| PowerCons | paper | paper_windowwarp_ucr | 3 | 84.63 ± 8.32 | 88.89 ± 2.78 | -0.92 |
+| Strawberry | none | none | 3 | 91.35 ± 0.54 | 92.68 ± 0.00 |  |
+| Strawberry | paper | paper_windowwarp_ucr | 3 | 89.19 ± 0.71 | 92.41 ± 1.69 | -2.16 |
