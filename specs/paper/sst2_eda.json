@@ -1,0 +1,39 @@
+{
+  "name": "paper_eda_sst2",
+  "modality": "text",
+  "source": "EDA ops as evaluated in Wang et al. 2025 (LMTransplant, arXiv:2508.14723): 10 examples per class, 3 augmented samples per example",
+  "mode": "offline",
+  "n_aug_per_sample": 3,
+  "ops": [
+    {
+      "name": "synonym_replace",
+      "p": 1.0,
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    {
+      "name": "random_insert",
+      "p": 1.0,
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    {
+      "name": "random_swap",
+      "p": 1.0,
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    {
+      "name": "random_delete",
+      "p": 1.0,
+      "params": {
+        "alpha": 0.1
+      }
+    }
+  ],
+  "compose": "one_of",
+  "notes": "LMTransplant does not report EDA's alpha; 0.1 is the EDA reference implementation's default. Original keeps the seed sentence plus 3 augmented ones."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "paper_trivialaugment_cifar10",
+  "modality": "image",
+  "source": "Müller & Hutter 2021 (TrivialAugment, ICCV): one random op per image at a random strength in 0..30, no tuning",
+  "mode": "online",
+  "ops": [
+    {"name": "pad_random_crop", "p": 1.0, "params": {"padding": 4}},
+    {"name": "horizontal_flip", "p": 0.5, "params": {}},
+    {"name": "trivial_augment_wide", "p": 1.0, "params": {"num_magnitude_bins": 31}}
+  ],
+  "compose": "sequential",
+  "notes": "Equivalent to torchvision.transforms.TrivialAugmentWide() after the standard crop + flip. The paper's 'default' column (crop + flip) is a useful extra reference point; baseline 1 means no ops at all."
+}

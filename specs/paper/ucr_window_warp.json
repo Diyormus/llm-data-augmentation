@@ -1,0 +1,12 @@
+{
+  "name": "paper_windowwarp_ucr",
+  "modality": "timeseries",
+  "source": "Gao et al. 2025 (JAIR): window warping ranks 3rd of ~20 on ResNet (85.55% vs 84.98% no-aug); training set grown to 4x",
+  "mode": "offline",
+  "n_aug_per_sample": 3,
+  "ops": [
+    {"name": "window_warp", "p": 1.0, "params": {"window_ratio": 0.1, "scales": [0.5, 2.0]}}
+  ],
+  "compose": "sequential",
+  "notes": "Gao et al. take each method's parameters from its original paper; for window warping that is a 10% window stretched by 0.5x or 2x."
+}
