@@ -6,3 +6,5 @@
 | PowerCons | paper | paper_windowwarp_ucr | 3 | 84.63 ± 8.32 | 88.89 ± 2.78 | -0.92 |
 | Strawberry | none | none | 3 | 91.35 ± 0.54 | 92.68 ± 0.00 |  |
 | Strawberry | paper | paper_windowwarp_ucr | 3 | 89.19 ± 0.71 | 92.41 ± 1.69 | -2.16 |
+| trec | none | none | 5 | 67.88 ± 4.49 | 56.46 ± 3.00 |  |
+| trec | paper | paper_eda_trec | 5 | 67.72 ± 6.45 | 57.31 ± 3.13 | -0.16 |

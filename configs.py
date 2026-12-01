@@ -41,6 +41,18 @@ UCR_DEFAULT = dict(
     paper_spec=PAPER / "ucr_window_warp.json",
 )
 
+# The three UCR datasets we kept (Phase 2, 1 Dec 2026). Chosen from the shortlist
+# by lowest no-augmentation test accuracy; the training set is reduced where the
+# full one left too little room (Strawberry 96.2% -> 90.8%, GunPointAgeSpan
+# 97.5% -> 73.7% at seed 0). PowerCons was already at 87.2% with the full set.
+UCR_SELECTED = {
+    "GunPointAgeSpan": dict(n_per_class=10),
+    "PowerCons": dict(),
+    "Strawberry": dict(n_per_class=20),
+}
+for _name, _load in UCR_SELECTED.items():
+    DATASETS[_name.lower()] = dict(UCR_DEFAULT, load=_load)
+
 
 def get_config(dataset: str) -> dict:
     """Return a copy of the defaults for a dataset (any other name = UCR)."""

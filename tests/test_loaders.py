@@ -76,3 +76,24 @@ def test_ucr_local_tsv_with_nan_and_label_encoding(tmp_path):
     assert ds.X_train.dtype == np.float32 and not np.isnan(ds.X_train).any()
     assert set(np.unique(ds.y_train)) <= {0, 1}
     assert ds.classes == ["-1", "1"] and ds.meta["length"] == 50
+
+
+def test_trec_falls_back_to_original_files(tmp_path, monkeypatch):
+    """If HuggingFace fails, TREC is read from the original .label files."""
+    from data import text
+
+    trec_dir = tmp_path / "trec"
+    trec_dir.mkdir()
+    labels = ["ABBR:exp", "ENTY:animal", "DESC:def", "HUM:ind", "LOC:city", "NUM:count"]
+    lines = [f"{labels[i % 6]} Question number {i} ?" for i in range(120)]
+    (trec_dir / "train_5500.label").write_text("\n".join(lines), encoding="latin-1")
+    (trec_dir / "TREC_10.label").write_text("\n".join(lines[:30]), encoding="latin-1")
+    monkeypatch.setattr(text, "CACHE", str(tmp_path))
+
+    def broken_hf(name):
+        raise RuntimeError("Dataset scripts are no longer supported")
+
+    monkeypatch.setattr(text, "_load_hf", broken_hf)
+    ds = load_dataset("trec", n_per_class=5)
+    assert ds.n_classes == 6 and len(ds.y_train) == 30 and len(ds.y_test) == 30
+    assert ds.meta["source"].startswith("cogcomp:")
