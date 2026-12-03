@@ -11,4 +11,5 @@ datasets>=2.18       # HuggingFace: TREC, SST-2
 aeon>=0.9            # on-demand UCR download
 nltk>=3.8            # WordNet for the EDA synonym ops
 certifi            # SSL certificates for downloads (macOS python.org builds)
+openai>=1.0          # Phase 3: OpenAI-compatible client for GWDG SAIA
 pytest>=7.0
