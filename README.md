@@ -8,7 +8,7 @@ modalities, under the same training setup and budget.
 
 - [x] Phase 1: datasets, reference papers, loaders (see `datasets.md`)
 - [x] Phase 2: augmentation engine, models, training pipeline, baseline runner
-- [ ] Phase 3: LLM interface that writes augmentation specs
+- [ ] Phase 3: LLM interface that writes augmentation specs (`llm/`, `run_llm.py`; code done, runs pending)
 - [ ] Phase 4: self-correcting augmentation loop
 
 ## How it fits together
@@ -42,11 +42,17 @@ augment/
   text_ops.py  EDA (synonym replace / insert / swap / delete) + char noise
   image_ops.py crop, flip, cutout, rotate, colour ops, noise, TrivialAugment
   ts_ops.py    jitter, scaling, magnitude/time warp, window slice/warp, permutation, ...
+llm/
+  client.py    OpenAI-compatible client (GWDG SAIA) + on-disk answer cache
+  cards.py     dataset card for the prompt (training data only)
+  prompt.py    system prompt, user prompt, JSON extraction, repair message
+  propose.py   LLM spec with repair loop; random spec (control baseline)
 models/
   networks.py  ResNet1D (time series), WideResNet (images)
   trainers.py  one train_and_eval() per modality (ModernBERT or TF-IDF for text)
 configs.py     per-dataset defaults (low-data regimes, models, epochs)
 run.py         one experiment; also importable: run_experiment(...)
+run_llm.py     Phase 3: K LLM or random specs -> evaluate -> select on val
 run_baselines.py  baseline 1 + 2 over datasets x seeds (restartable)
 summarize.py   results.csv -> mean ± std table with gain vs. no augmentation
 specs/paper/   baseline-2 specs from the reference papers
@@ -113,3 +119,33 @@ of the aeon download). Text and images need a GPU: use
   one op per copy, weighted by `p`.
 - `python -c "from augment import describe_ops; print(describe_ops('timeseries'))"`
   lists every op with its allowed parameter ranges.
+
+## Phase 3: LLM-written specs
+
+```bash
+pip install openai
+export GWDG_API_KEY=...                 # PowerShell: $env:GWDG_API_KEY="..."
+python -m llm.client                    # list available models
+export GWDG_MODEL=<model>               # keep it fixed for all reported runs
+
+# K=5 LLM specs, 3 seeds each; selection on validation, test of the selected spec reported
+python run_llm.py --dataset Strawberry --strategy llm --k 5 --seeds 0 1 2
+# control: K=5 random specs from the same op space, same evaluation
+python run_llm.py --dataset Strawberry --strategy random --k 5 --seeds 0 1 2
+# ablation: no dataset name, description or examples in the prompt
+python run_llm.py --dataset Strawberry --strategy llm --card blind
+```
+
+How it works:
+
+1. `llm/cards.py` describes the dataset from the TRAINING split only (task text,
+   class counts, examples or class-mean curves, classifier).
+2. `llm/prompt.py` adds the spec format and `describe_ops()`, plus the fixed budget
+   (same `mode` and `n_aug_per_sample` as baseline 2; `--free-budget` lifts this).
+3. `llm/propose.py` parses the answer with `parse_spec()`. Invalid answers get the
+   errors sent back, up to 3 repairs. The number of attempts is logged.
+4. `run_llm.py` evaluates every candidate with the same seeds as the baselines,
+   selects the best on validation and reports its test accuracy.
+
+All LLM answers are cached in `results/llm_cache/` (keyed by model, temperature,
+messages, sample), so reruns are reproducible and free (`--offline` forces this).
